@@ -57,5 +57,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
     />
     {children}
+    <script
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token":"4a003a6401904b2fa13cde6cd1cac83d"}'
+    />
   </body></html>;
 }
