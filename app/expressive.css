@@ -74,3 +74,23 @@ nav a{position:relative;padding-left:11px}nav a:before{content:"";position:absol
 
 .menu-toggle{display:none}
 @media(max-width:850px){.site-header{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.site-header .language-switch{grid-column:2;grid-row:1}.menu-toggle{display:grid;grid-column:3;grid-row:1;place-content:center;gap:5px;width:40px;height:40px;border:1px solid rgba(36,95,134,.35);background:#fff;color:var(--ink);cursor:pointer}.menu-toggle span{display:block;width:18px;height:1.5px;background:currentColor;transition:transform .2s ease,opacity .2s ease}.menu-toggle.is-open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.menu-toggle.is-open span:nth-child(2){opacity:0}.menu-toggle.is-open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}.site-header nav{display:none;grid-column:1/-1;grid-row:2;order:initial;width:100%;margin-top:2px;padding:0;overflow:visible;white-space:normal}.site-header nav.is-open{display:flex;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid rgba(36,95,134,.22);padding:7px 0 2px}.site-header nav a{width:100%;padding:11px 0 11px 13px;font-size:13px}.site-header nav a:before{left:0}.single-project .client-logo{align-items:center;text-align:center}.single-project .client-project-icon{place-items:center}.single-project .client-projects>*{justify-self:stretch}}
+
+.services .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.services .service-card{min-height:390px;min-width:0}
+.services .service-card h3{font-size:clamp(23px,2.4vw,34px);overflow-wrap:anywhere}
+.services .immersive-card{background:linear-gradient(150deg,#f6e3e8 82%,#eac0cf 82%)}
+.services .card-bottom small{font-size:13px;opacity:1}
+.hosting-options{margin:40px 0 0}
+.hosting-options h3{font-size:clamp(22px,2.3vw,30px);margin:0 0 10px}
+.hosting-options p{line-height:1.55}
+.hosting-options dl{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 0;border-block:1px solid var(--line)}
+.hosting-options dl div{padding:20px 10px 20px 0}
+.hosting-options dt{color:var(--wine);font-weight:700;margin-bottom:8px}
+.hosting-options dd{margin:0;line-height:1.6}
+.hosting-options dd:last-child{font-size:14px;color:#536168}
+@media(max-width:760px){
+.services .service-grid,.hosting-options dl{grid-template-columns:1fr}
+.services .service-card{min-height:0;padding:24px}
+.hosting-options dl div+div{border-top:1px solid var(--line)}
+.services .pricing-switch{flex-wrap:wrap}
+}

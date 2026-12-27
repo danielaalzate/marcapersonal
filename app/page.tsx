@@ -7,10 +7,22 @@ type Language = "ES" | "EN";
 
 const whatsappBase = "https://wa.me/34624463748?text=";
 
-const marketCopy = {
-  ES: { name: "España", basic: "250 €", editable: "350 €", commerce: "2.000 €", basicMonthly: "20 €/mes", editableMonthly: "30 €/mes" },
-  CO: { name: "Colombia", basic: "COP 680.000", editable: "COP 920.000", commerce: "COP 5.500.000", basicMonthly: "COP 80.000/mes", editableMonthly: "COP 120.000/mes" },
-};
+// EUR/COP reference on 27 December 2026.
+function rates(market: Market) {
+  function money(cop: number, precision = 0) {
+    return market === "CO" ? "COP " + cop.toLocaleString("es-CO") : (cop / 3652.1545).toFixed(precision).replace(".", ",") + " €";
+  }
+  return {
+    name: market === "CO" ? "Colombia" : "España",
+    basic: money(780000), editable: money(980000), immersive: money(3500000), commerce: money(5800000),
+    editableMonthly: money(120000, 2) + "/mes",
+    plans: [
+      { label: "Mensual", months: 1, rate: 85000 },
+      { label: "Semestral", months: 6, rate: 80000 },
+      { label: "Anual", months: 12, rate: 75000 },
+    ].map(({ label, months, rate }) => ({ label, months, monthly: money(rate, 2), total: money(rate * months, 2) })),
+  };
+}
 
 function WhatsAppLink({ children, message, className = "", ariaLabel }: { children: React.ReactNode; message: string; className?: string; ariaLabel?: string }) {
   return <a aria-label={ariaLabel} className={className} href={`${whatsappBase}${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">{children}</a>;
@@ -108,7 +120,7 @@ export default function Home() {
   const [showHomeLink, setShowHomeLink] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const isEnglish = language === "EN";
-  const pricing = marketCopy[market];
+  const pricing = rates(market);
   const marketMessage = useMemo(() => isEnglish ? "Hello Daniela, I would like to talk about my cultural project." : `Hola Daniela, visito tu web desde ${pricing.name} y me gustaría hablar sobre mi proyecto cultural.`, [isEnglish, pricing.name]);
 
   useEffect(() => {
@@ -147,13 +159,29 @@ export default function Home() {
 
       <section className="section services" id="servicios">
         <div className="section-heading"><p className="eyebrow">01 — {isEnglish ? "SERVICES" : "SERVICIOS"}</p><h2>{isEnglish ? <>A digital doorway<br /><em>for every stage.</em></> : <>Una puerta digital<br /><em>para cada momento.</em></>}</h2><p>{isEnglish ? "From a first web presence to systems that support sales, learning and audience relationships." : "Desde una primera presencia web hasta sistemas que apoyan ventas, formación y relación con audiencias."}</p></div>
-        {!isEnglish && <div className="market-switch pricing-switch" aria-label="Mercado y precios"><span>Precios:</span><button type="button" className={market === "ES" ? "active" : ""} aria-pressed={market === "ES"} onClick={() => setMarket("ES")}>España</button><span>/</span><button type="button" className={market === "CO" ? "active" : ""} aria-pressed={market === "CO"} onClick={() => setMarket("CO")}>Colombia</button></div>}
+        {!isEnglish && <div className="market-switch pricing-switch" aria-label="Mercado y precios"><span>Tarifas 2027</span><button type="button" className={market === "ES" ? "active" : ""} aria-pressed={market === "ES"} onClick={() => setMarket("ES")}>España</button><span>/</span><button type="button" className={market === "CO" ? "active" : ""} aria-pressed={market === "CO"} onClick={() => setMarket("CO")}>Colombia</button></div>}
         <div className="service-grid">
-          <article className="service-card featured"><p className="card-index">01</p><h3>{isEnglish ? "Informational website" : "Web informativa"}</h3><p>{isEnglish ? "A clear, artistic and professional presence that explains who you are, what you do and how to get in touch." : "Una presencia clara, artística y profesional para explicar quién eres, qué haces y cómo contactarte."}</p><ul><li>{isEnglish ? "Custom design" : "Diseño personalizado"}</li><li>{isEnglish ? "Initial technical SEO" : "SEO técnico inicial"}</li><li>{isEnglish ? "Hosting, SSL and support" : "Hosting, SSL y soporte"}</li></ul>{!isEnglish && <div className="card-bottom"><span>Desde <strong>{pricing.basic}</strong></span><small>+ {pricing.basicMonthly}</small></div>}</article>
-          <article className="service-card blue-card"><p className="card-index">02</p><h3>{isEnglish ? "Editable website" : "Web autogestionable"}</h3><p>{isEnglish ? "A website built so you can update content independently, with managed access and technical support." : "Una web creada para que puedas actualizar contenidos con autonomía, con acceso controlado y acompañamiento técnico."}</p><ul><li>{isEnglish ? "Content editing" : "Edición de contenido"}</li><li>{isEnglish ? "Managed infrastructure" : "Infraestructura administrada"}</li><li>{isEnglish ? "Backups" : "Copias de seguridad"}</li></ul>{!isEnglish && <div className="card-bottom"><span>Desde <strong>{pricing.editable}</strong></span><small>+ {pricing.editableMonthly}</small></div>}</article>
-          <article className="service-card dark-card"><p className="card-index">03</p><h3>{isEnglish ? "Sales and learning" : "Venta y formación"}</h3><p>{isEnglish ? "E-commerce or LMS platforms to sell products, manage enrolments, courses or digital content." : "E-commerce o LMS para vender productos, gestionar matrículas, cursos o contenidos digitales."}</p><ul><li>{isEnglish ? "Tailored scope" : "Alcance a medida"}</li><li>{isEnglish ? "Sales flows" : "Flujos de venta"}</li><li>{isEnglish ? "Proposal after review" : "Propuesta tras revisión"}</li></ul>{!isEnglish && <div className="card-bottom"><span>Desde <strong>{pricing.commerce}</strong></span><small>Mantenimiento según proyecto</small></div>}</article>
+          <article className="service-card featured"><p className="card-index">01</p><h3>{isEnglish ? "Informational website" : "Web informativa básica"}</h3><p>{isEnglish ? "A clear, artistic and professional presence that explains who you are, what you do and how to get in touch." : "Una presencia clara, artística y profesional para explicar quién eres, qué haces y cómo contactarte."}</p><ul><li>{isEnglish ? "Custom design" : "Diseño personalizado"}</li><li>{isEnglish ? "Initial technical SEO" : "SEO técnico inicial"}</li><li>{isEnglish ? "Mobile layout" : "Adaptación a móviles"}</li></ul>{!isEnglish && <div className="card-bottom"><span><strong>{pricing.basic}</strong></span><small>+ Hosting y mantenimiento según el plan elegido</small></div>}</article>
+          <article className="service-card blue-card"><p className="card-index">02</p><h3>{isEnglish ? "Editable website" : "Web autogestionable"}</h3><p>{isEnglish ? "A website built so you can update content independently, with managed access and technical support." : "Una web creada para que puedas actualizar contenidos con autonomía, con acceso controlado y acompañamiento técnico."}</p><ul><li>{isEnglish ? "Content editing" : "Edición de contenido"}</li><li>{isEnglish ? "Managed infrastructure" : "Infraestructura administrada"}</li><li>{isEnglish ? "Backups" : "Copias de seguridad"}</li></ul>{!isEnglish && <div className="card-bottom"><span><strong>{pricing.editable}</strong></span><small>+ {pricing.editableMonthly}</small></div>}</article>
+          <article className="service-card immersive-card">
+            <p className="card-index">03</p>
+            <h3>{isEnglish ? "Immersive website" : "Web inmersiva"}</h3>
+            <p>{isEnglish ? "Invite visitors to explore a space, an exhibition or a collection through an interactive journey." : "Invita a recorrer un espacio, una exposición o una colección a través de imágenes, movimiento y sonido."}</p>
+            <ul><li>{isEnglish ? "Visual storytelling" : "Narrativa visual"}</li><li>{isEnglish ? "Interactive navigation" : "Navegación interactiva"}</li><li>{isEnglish ? "Custom animation" : "Animación a medida"}</li></ul>
+            {!isEnglish && <div className="card-bottom"><span>Desde <strong>{pricing.immersive}</strong></span><small>Mantenimiento según proyecto</small></div>}
+          </article>
+          <article className="service-card dark-card"><p className="card-index">04</p><h3>{isEnglish ? "E-commerce and learning" : "E-commerce y formación"}</h3><p>{isEnglish ? "E-commerce or LMS platforms to sell products, manage enrolments, courses or digital content." : "E-commerce o LMS para vender productos, gestionar matrículas, cursos o contenidos digitales."}</p><ul><li>{isEnglish ? "Tailored scope" : "Alcance a medida"}</li><li>{isEnglish ? "Sales flows" : "Flujos de venta"}</li><li>{isEnglish ? "Proposal after review" : "Propuesta tras revisión"}</li></ul>{!isEnglish && <div className="card-bottom"><span>Desde <strong>{pricing.commerce}</strong></span><small>Mantenimiento según proyecto</small></div>}</article>
         </div>
-        {!isEnglish && <p className="fine-print">Los precios son orientativos y pueden variar según funcionalidades, contenido y complejidad del proyecto.</p>}
+        {!isEnglish && <section className="hosting-options" aria-labelledby="hosting-title">
+          <h3 id="hosting-title">Hosting y mantenimiento de la web informativa</h3>
+          <p>Incluye alojamiento, certificado SSL y soporte. Elige la frecuencia de pago.</p>
+          <dl>{pricing.plans.map(plan => <div key={plan.label}>
+            <dt>{plan.label}</dt>
+            <dd><strong>{plan.monthly}</strong> al mes</dd>
+            <dd>{plan.months === 1 ? "Pago cada mes" : plan.total + " cada " + plan.months + " meses"}</dd>
+          </div>)}</dl>
+        </section>}
+        {!isEnglish && <p className="fine-print">{market === "ES" && "Equivalencias aproximadas en euros al cambio del 27 de diciembre de 2026. "}Los precios son orientativos y pueden variar según funcionalidades, contenido y complejidad del proyecto.</p>}
       </section>
 
       <section className="strategy" id="estrategia"><div className="strategy-mark">02</div><div className="strategy-copy"><p className="eyebrow">{isEnglish ? "CULTURAL AND DIGITAL STRATEGY" : "ESTRATEGIA CULTURAL Y DIGITAL"}</p><h2>{isEnglish ? "When a website is only the beginning." : "Cuando una web es solo el comienzo."}</h2><p>{isEnglish ? "For theatres, museums and institutions that need a deeper transformation, I guide the strategy and, alongside a trusted network of specialists, its implementation." : "Para teatros, museos e instituciones que necesitan una transformación más profunda, acompaño la estrategia y, junto con una red de especialistas, su implementación."}</p><div className="pill-list"><span>{isEnglish ? "Marketing and audiences" : "Marketing y públicos"}</span><span>{isEnglish ? "Ticket sales" : "Venta de entradas"}</span><span>{isEnglish ? "Sponsorships" : "Patrocinios"}</span><span>{isEnglish ? "Automation" : "Automatización"}</span><span>{isEnglish ? "New revenue" : "Nuevos ingresos"}</span><span>{isEnglish ? "Relationship marketing" : "Comunicación relacional"}</span></div><WhatsAppLink className="button button-light" message={isEnglish ? "Hello Daniela, I would like to discuss a digital strategy for my cultural institution." : `Hola Daniela, visito tu web desde ${pricing.name} y quiero hablar de una estrategia digital para mi institución cultural.`}>{isEnglish ? "Talk strategy" : "Conversemos sobre estrategia"} <span aria-hidden="true">↗</span></WhatsAppLink></div></section>
