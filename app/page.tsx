@@ -7,20 +7,21 @@ type Language = "ES" | "EN";
 
 const whatsappBase = "https://wa.me/34624463748?text=";
 
-// EUR/COP reference on 27 December 2026.
+// Annual and semiannual EUR estimates use the 27 December 2026 conversion.
 function rates(market: Market) {
   function money(cop: number, precision = 0) {
     return market === "CO" ? "COP " + cop.toLocaleString("es-CO") : (cop / 3652.1545).toFixed(precision).replace(".", ",") + " €";
   }
   return {
     name: market === "CO" ? "Colombia" : "España",
-    basic: money(780000), editable: money(980000), immersive: money(3500000), commerce: money(5800000),
-    editableMonthly: money(120000, 2) + "/mes",
+    basic: market === "ES" ? "250 €" : money(780000), editable: market === "ES" ? "350 €" : money(980000),
+    immersive: money(3500000), commerce: market === "ES" ? "2.000 €" : money(5800000),
+    editableMonthly: (market === "ES" ? "30 €" : money(120000, 2)) + "/mes",
     plans: [
       { label: "Mensual", months: 1, rate: 85000 },
       { label: "Semestral", months: 6, rate: 80000 },
       { label: "Anual", months: 12, rate: 75000 },
-    ].map(({ label, months, rate }) => ({ label, months, monthly: money(rate, 2), total: money(rate * months, 2) })),
+    ].map(({ label, months, rate }) => ({ label, months, monthly: market === "ES" && months === 1 ? "22 €" : money(rate, 2), total: market === "ES" && months === 1 ? "22 €" : money(rate * months, 2) })),
   };
 }
 
@@ -181,7 +182,7 @@ export default function Home() {
             <dd>{plan.months === 1 ? "Pago cada mes" : plan.total + " cada " + plan.months + " meses"}</dd>
           </div>)}</dl>
         </section>}
-        {!isEnglish && <p className="fine-print">{market === "ES" && "Equivalencias aproximadas en euros al cambio del 27 de diciembre de 2026. "}Los precios son orientativos y pueden variar según funcionalidades, contenido y complejidad del proyecto.</p>}
+        {!isEnglish && <p className="fine-print">Los precios son orientativos y pueden variar según funcionalidades, contenido y complejidad del proyecto.</p>}
       </section>
 
       <section className="strategy" id="estrategia"><div className="strategy-mark">02</div><div className="strategy-copy"><p className="eyebrow">{isEnglish ? "CULTURAL AND DIGITAL STRATEGY" : "ESTRATEGIA CULTURAL Y DIGITAL"}</p><h2>{isEnglish ? "When a website is only the beginning." : "Cuando una web es solo el comienzo."}</h2><p>{isEnglish ? "For theatres, museums and institutions that need a deeper transformation, I guide the strategy and, alongside a trusted network of specialists, its implementation." : "Para teatros, museos e instituciones que necesitan una transformación más profunda, acompaño la estrategia y, junto con una red de especialistas, su implementación."}</p><div className="pill-list"><span>{isEnglish ? "Marketing and audiences" : "Marketing y públicos"}</span><span>{isEnglish ? "Ticket sales" : "Venta de entradas"}</span><span>{isEnglish ? "Sponsorships" : "Patrocinios"}</span><span>{isEnglish ? "Automation" : "Automatización"}</span><span>{isEnglish ? "New revenue" : "Nuevos ingresos"}</span><span>{isEnglish ? "Relationship marketing" : "Comunicación relacional"}</span></div><WhatsAppLink className="button button-light" message={isEnglish ? "Hello Daniela, I would like to discuss a digital strategy for my cultural institution." : `Hola Daniela, visito tu web desde ${pricing.name} y quiero hablar de una estrategia digital para mi institución cultural.`}>{isEnglish ? "Talk strategy" : "Conversemos sobre estrategia"} <span aria-hidden="true">↗</span></WhatsAppLink></div></section>
