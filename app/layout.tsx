@@ -8,7 +8,7 @@ export default async function RootLayout({children}:Readonly<{children:React.Rea
  const en=(await headers()).get('x-site-language')==="en"
  const person={"@type":"Person","@id":"https://danielaalzate.com/#perfil",name:"Daniela Alzate Afanador",url:"https://danielaalzate.com/#perfil",image:"https://danielaalzate.com/daniela-profile.png",workLocation:baseLocation,jobTitle:en?"Arts marketing consultant":"Consultora de marketing cultural",sameAs:["https://www.linkedin.com/in/daniela-alzate-afanador-840a89a5/"]}
  const structuredData={"@context":"https://schema.org","@graph":[person,{...studio,description:homeMeta(en).description},{"@type":"WebSite",url:"https://danielaalzate.com/",name:"Daniela Alzate",inLanguage:["es","en"],publisher:{"@id":"https://danielaalzate.com/#studio"}}]}
- return <html lang={en?"en":"es"}><body>
+ return <html lang={en?"en":"es"}><head><link rel="stylesheet" href="/studio.css" /></head><body>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData)}}/>
  {children}
  <script defer src="/measure.js"/>

@@ -1,0 +1,39 @@
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope.ttf') format('truetype');
+  font-weight: 200 800;
+  font-display: swap;
+}
+.studio-logo {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  gap: .35em;
+  color: #182832;
+  font: 700 21px/1 Manrope, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.045em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.studio-logo img { width: 2em; height: 2em; flex: none; }
+.studio-logo b { font-weight: 400; }
+footer .studio-logo, footer .studio-logo:hover { color: white; }
+footer .studio-logo img { filter: brightness(0) invert(1); }
+@media (min-width: 851px) and (max-width: 1150px) {
+  .site-header .studio-logo { font-size: clamp(16px, 1.8vw, 20px); }
+}
+@media (max-width: 600px) {
+  header .studio-logo { font-size: clamp(14px, 4vw, 19px); }
+  footer .studio-logo { font-size: 18px; }
+}
+@media (max-width: 400px) {
+  .reading-header .studio-logo b { display: block; margin-top: .13em; }
+  .reading-header .studio-logo img { width: 2.45em; height: 2.45em; }
+}
+@media (max-width: 359px) {
+  .site-header .studio-logo b { display: block; margin-top: .13em; }
+  .site-header .studio-logo img { width: 2.45em; height: 2.45em; }
+}
+@media (max-width: 350px) {
+  .reading-header .studio-logo { font-size: 13px; }
+}

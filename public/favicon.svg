@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="D.A.A.">
-  <rect width="64" height="64" rx="10" fill="#182832"/>
-  <rect width="64" height="5" fill="#820042"/>
-  <circle cx="52" cy="13" r="4" fill="#B2D235"/>
-  <text x="32" y="40" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="-1.6">D.A.A.</text>
-  <path d="M16 49h32" stroke="#A1C3E1" stroke-width="2"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <style>@media (prefers-color-scheme: dark) { g { fill: #fffdf9 } }</style>
+  <g fill="#182832">
+  <path d="M37 188 149 6 163 12 51 194Z"/>
+  <path d="M144 20H99C68 20 48 36 45 60C41 92 65 108 95 111L116 112C132 113 139 121 136 135C133 152 116 163 92 163H67L56 180H101C132 180 152 164 155 140C159 108 135 92 105 89L84 88C68 87 61 79 64 65C67 48 84 37 108 37H133Z"/>
+  <circle cx="33" cy="123" r="11"/>
+  <circle cx="167" cy="77" r="11"/>
+</g></svg>

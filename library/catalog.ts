@@ -1,7 +1,11 @@
+import {icons,homeLabel} from "./brand"
 import {studio,markets} from "./studio"
 import {index, data} from "./records.js"
 import {groups, names, origin, atlas, hub, root, basePath, wa,label} from "./topics"
 import {library, external, pathFor, type Piece} from "./editorial"
+const iconLinks = Object.entries(icons).flatMap(([kind, files]) =>
+ files.map(i => '<link rel="'+(kind==='apple'?'apple-touch-icon':'icon')+'" type="'+i.type+'" sizes="'+i.sizes+'" href="'+i.url+'">')
+).join("")
 type Row=[string,string,string,string,number]
 type Item={key:string, title:string, url:string,alt:string, description:string, type:string, lang:boolean, i?:number, piece?:Piece,group?:string}
 const rows=index as Row[]
@@ -89,13 +93,14 @@ export function render(p:Item){
  const title=p.title+' | Daniela Alzate'
  const cta=piece?.cta||offer.cta
  const lang=en?'en':'es'
+ const logo='<a class="studio-logo" href="'+home+'" aria-label="'+homeLabel(en)+'"><img src="/segno-a.svg" alt="" width="42" height="42"><span>Daniela Alzate <b>Studio</b></span></a>'
  const canonical=origin+p.url
  const markup={"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList",itemListElement:[...crumbs,[p.url,p.title]].map(([u,name],i)=>({"@type":"ListItem",position:i+1,name,item:origin+u}))},{"@type":p.type==='s'?'Service':piece?'Article':isStudy?'WebPage':'CollectionPage',name:p.title,url:canonical,description:desc,...(p.type==='s'?{provider:studio,areaServed:markets,serviceType:p.title}:{inLanguage:lang,author:{"@type":"Organization","@id":origin+"/#studio",name:"Daniela Alzate Studio",url:origin+"/"},...(piece?{headline:p.title,datePublished:"2026-12-30",image:origin+'/og.png'}:{})})}]}
- return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><link rel="canonical" href="'+canonical+'">'+['es','en','x-default'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+origin+((l==='en')===en?p.url:p.alt)+'">').join('')+'<meta property="og:url" content="'+canonical+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:image" content="'+origin+'/og.png"><meta property="og:type" content="'+(piece&&p.type!=='s'?'article':'website')+'"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/reading.css">'+json(markup)+'<script defer src="/reading.js"></script><script defer src="/measure.js"></script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token":"4a003a6401904b2fa13cde6cd1cac83d"}\'></script></head><body>'+
- '<header>'+link(home,'D.A.A.','mark')+'<nav>'+link(res,indexName)+link(at,'Atlas')+link(p.alt,en?'ES':'EN')+'</nav></header><main><div class="crumb">'+crumbs.map(([u,t])=>link(u,t)).join(' / ')+'</div>'+
+ return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><link rel="canonical" href="'+canonical+'">'+['es','en','x-default'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+origin+((l==='en')===en?p.url:p.alt)+'">').join('')+'<meta property="og:url" content="'+canonical+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:image" content="'+origin+'/og.png"><meta property="og:type" content="'+(piece&&p.type!=='s'?'article':'website')+'"><meta name="twitter:card" content="summary_large_image">'+iconLinks+'<link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/reading.css">'+json(markup)+'<script defer src="/reading.js"></script><script defer src="/measure.js"></script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token":"4a003a6401904b2fa13cde6cd1cac83d"}\'></script></head><body>'+
+ '<header class="reading-header">'+logo+'<nav>'+link(res,indexName)+link(at,'Atlas')+link(p.alt,en?'ES':'EN')+'</nav></header><main><div class="crumb">'+crumbs.map(([u,t])=>link(u,t)).join(' / ')+'</div>'+
  '<article><div class="opening">'+tag(eyebrow)+'<h1>'+esc(p.title)+'</h1>'+para(lead)+'</div>'+((piece||isStudy)?'<div class="by">'+link(home+'#perfil','Daniela Alzate Studio')+' · '+(en?'30 December 2026':'30 de diciembre de 2026')+'</div>':'')+body+'</article>'+
  '<aside class="talk">'+tag(en?'Free first conversation':'Primera conversación gratuita')+'<h2>'+esc(cta)+'</h2>'+((p.key!==service)?link(pathFor(offer,en),offer.title):link(home+'#servicios',en?'All services':'Todos los servicios'))+'<a class="contact" href="'+esc(wa(en,p.title))+'" target="_blank" rel="noopener noreferrer">'+(en?'Message Daniela on WhatsApp':'Escribir a Daniela por WhatsApp')+'</a></aside>'+
- section(en?'Keep exploring':'Sigue explorando',related)+'</main><footer>'+link(home,'© 2026 Daniela Alzate Afanador')+link(home+'#clientes',en?'Clients':'Clientes')+'</footer></body></html>'
+ section(en?'Keep exploring':'Sigue explorando',related)+'</main><footer>'+logo+link(home,'© 2026 Daniela Alzate Afanador')+link(home+'#clientes',en?'Clients':'Clientes')+'</footer></body></html>'
 }
 const maps=['pages','portfolios','performers','programming']
 const codes=['','a','m','r']

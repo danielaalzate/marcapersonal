@@ -15,7 +15,7 @@ export const markets=[
 ]
 export const studio = {
   "@type":"Organization","@id":origin+"/#studio",name:"Daniela Alzate Studio",alternateName:"D.A.A.",
-  url:origin+"/",telephone:"+34624463748",areaServed:markets,location:baseLocation,
+  url:origin+"/",logo:origin+"/logo-segno-512.png",telephone:"+34624463748",areaServed:markets,location:baseLocation,
   founder:{"@id":origin+"/#perfil", "@type":"Person",name:"Daniela Alzate Afanador",url:origin+"/#perfil"},
   contactPoint:{"@type":"ContactPoint",contactType:"sales",telephone:"+34624463748",availableLanguage:["es","en"],url:"https://wa.me/34624463748"}
 }

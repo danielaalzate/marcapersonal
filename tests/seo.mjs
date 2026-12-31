@@ -13,6 +13,10 @@ for(const path of paths){
  const r=await get(path)
  assert.equal(r.status,200,path)
  const html=await r.text()
+ assert.equal((html.match(/class="studio-logo"/g)||[]).length,2,path)
+ for(const src of ['/segno-a.svg','/studio.css','/favicon.svg?v=segno-a','/favicon-segno-48.png','/apple-touch-icon.png']){
+  assert.ok(html.includes(src),path+' missing '+src)
+ }
  const en=path.startsWith('/en')
  const title=html.match(/<title>(.*?)<\/title>/)[1]
  if(titles.has(title))dupes.push([path,title]);titles.add(title)

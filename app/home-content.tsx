@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { homeLabel } from "../library/brand";
 
 type Market = "ES" | "CO";
 type Language = "ES" | "EN";
@@ -48,6 +49,12 @@ export default function Home({language}:{language:Language}) {
   const [showHomeLink, setShowHomeLink] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const isEnglish = language === "EN";
+  const studioLogo = (
+    <a className="studio-logo" aria-label={homeLabel(isEnglish)} href="#inicio" onClick={() => setMenuOpen(false)}>
+      <img src="/segno-a.svg" width="42" height="42" alt="" />
+      <span>Daniela Alzate <b>Studio</b></span>
+    </a>
+  );
   const pricing = rates(market);
   const marketMessage = useMemo(() => isEnglish ? "Hello Daniela, I would like to talk about my cultural project." : `Hola Daniela, visito tu web desde ${pricing.name} y me gustaría hablar sobre mi proyecto cultural.`, [isEnglish, pricing.name]);
 
@@ -66,7 +73,7 @@ export default function Home({language}:{language:Language}) {
     <main>
       <div className="announcement"><span>{isEnglish ? "Web creation and digital strategy for culture" : "Creación web y estrategia digital para la cultura"}</span><WhatsAppLink message={marketMessage}>{isEnglish ? "Free first conversation" : "Primera conversación gratuita"} <span aria-hidden="true">↗</span></WhatsAppLink></div>
       <header className="site-header">
-        <a href="#inicio" className="brand" aria-label={isEnglish ? "Daniela Alzate, home" : "Daniela Alzate, inicio"}><span className="brand-mark">D.A.A.</span><span className="brand-name">Daniela Alzate</span></a>
+        {studioLogo}
         <button type="button" ref={menu} className={`menu-toggle${menuOpen ? " is-open" : ""}`} aria-controls="site-navigation" aria-expanded={menuOpen} aria-label={menuOpen ? (isEnglish ? "Close menu" : "Cerrar menú") : (isEnglish ? "Open menu" : "Abrir menú")} onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
         <nav id="site-navigation" className={menuOpen ? "is-open" : ""} aria-label={isEnglish ? "Main navigation" : "Navegación principal"}>{showHomeLink && <a className="nav-home" href="#inicio" onClick={() => setMenuOpen(false)}>{isEnglish ? "Home" : "Inicio"}</a>}<a href="#servicios" onClick={() => setMenuOpen(false)}>{isEnglish ? "Services" : "Servicios"}</a><a href="#trayectoria" onClick={() => setMenuOpen(false)}>{isEnglish ? "Experience" : "Trayectoria"}</a><a href="#clientes" onClick={() => setMenuOpen(false)}>{isEnglish ? "Clients" : "Clientes"}</a><a href="#proceso" onClick={() => setMenuOpen(false)}>{isEnglish ? "Process" : "Proceso"}</a><a href={hub(isEnglish)}>{isEnglish?"Resources":"Recursos"}</a><a href="#faq" onClick={()=>setMenuOpen(false)}>FAQ</a></nav>
         <div className="language-switch" aria-label={isEnglish ? "Language" : "Idioma"}><a href="/" hrefLang="es" aria-current={!isEnglish?"page":undefined}>ES</a><span>/</span><a href="/en" hrefLang="en" aria-current={isEnglish?"page":undefined}>EN</a></div>
@@ -144,7 +151,7 @@ export default function Home({language}:{language:Language}) {
       </section>
       <FAQ en={isEnglish}/>
       <WhatsAppLink className="whatsapp-float" message={marketMessage} ariaLabel={isEnglish ? "Message Daniela on WhatsApp" : "Escribir a Daniela por WhatsApp"}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.67.149-.198.297-.768.967-.94 1.164-.173.198-.347.223-.644.074-.297-.148-1.255-.463-2.39-1.478-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.135-.135.297-.347.446-.52.149-.174.198-.298.297-.496.1-.198.05-.372-.025-.52-.074-.148-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.49.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.999-3.648-.235-.375a9.868 9.868 0 0 1-1.51-5.26c.002-5.438 4.424-9.86 9.866-9.86 2.633.001 5.106 1.026 6.966 2.886a9.814 9.814 0 0 1 2.887 6.967c-.003 5.438-4.425 9.861-9.867 9.861m8.39-18.384A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.89c0 2.095.548 4.141 1.587 5.945L.057 24l6.335-1.662a11.868 11.868 0 0 0 5.65 1.438h.005c6.554 0 11.89-5.336 11.893-11.892a11.821 11.821 0 0 0-3.499-8.483" /></svg></WhatsAppLink>
-      <footer><div className="footer-identity"><a href="#inicio" className="brand"><span className="brand-mark">D.A.A.</span><span className="brand-name">Daniela Alzate</span></a><p className="copyright">© 2026 Daniela Alzate Afanador</p></div><p>{isEnglish ? "Websites and digital strategy for cultural organisations." : "Webs y estrategia digital para organizaciones culturales."}</p><p>{isEnglish ? "Spain · Colombia" : "España · Colombia"}</p></footer>
+      <footer><div className="footer-identity">{studioLogo}<p className="copyright">© 2026 Daniela Alzate Afanador</p></div><p>{isEnglish ? "Websites and digital strategy for cultural organisations." : "Webs y estrategia digital para organizaciones culturales."}</p><p>{isEnglish ? "Spain · Colombia" : "España · Colombia"}</p></footer>
     </main>
   );
 }

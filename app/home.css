@@ -24,3 +24,8 @@ html{scroll-padding-top:92px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-video-bg{display:none}}
 @media(max-width:850px){.profile-image-wrap:before{right:-6%}.professional-profile{overflow-x:clip}}
 .profile-image-wrap img{height:auto}
+/* Keep the last footer line clear of the floating WhatsApp link. */
+main > footer { padding-right: max(4.5vw, 88px); }
+@media (max-width: 850px) {
+  main > footer { padding-right: 5vw; padding-bottom: 78px; }
+}
